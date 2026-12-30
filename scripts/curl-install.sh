@@ -17,6 +17,6 @@ git clone --depth=1 https://github.com/limaon/ArchInstaller
 
 echo -e "\nExecuting Script"
 
-cd $HOME/ArchInstaller
+cd "$HOME/ArchInstaller" || exit 1
 
 exec ./archinstall.sh

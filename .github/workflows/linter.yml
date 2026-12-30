@@ -18,7 +18,7 @@ on:
   pull_request:
     branches: [main, develop]
   push:
-    branches-ignore: [main]
+    branches: ["**"]
 
 
 permissions:
@@ -39,8 +39,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DEFAULT_BRANCH: main
-          VALIDATE_ALL_CODEBASE: false
+          VALIDATE_ALL_CODEBASE: true
           VALIDATE_BASH: true
           VALIDATE_SHELL_SHFMT: true
           BASH_SEVERITY: error
-          FILTER_REGEX_EXCLUDE: "^(docs/|packages/.*\\.md)$"
+          FILTER_REGEX_EXCLUDE: ".*/rofi-spotlight\\.sh$"

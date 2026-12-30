@@ -323,7 +323,7 @@ timezone() {
         echo "Please enter timezone manually (e.g., America/New_York):"
         read -r manual_tz
         if [[ -n "$manual_tz" ]]; then
-        set_option TIMEZONE "$manual_tz" || return 1
+            set_option TIMEZONE "$manual_tz" || return 1
             return 0
         else
             echo "Error: No timezone provided"
@@ -404,7 +404,7 @@ show_configurations() {
                 [[ "$config_key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
 
                 case "$config_key" in
-                PASSWORD|LUKS_PASSWORD)
+                PASSWORD | LUKS_PASSWORD)
                     printf '%s=[redacted]\n' "$config_key"
                     ;;
                 *)

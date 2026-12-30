@@ -9,7 +9,7 @@
 
 # Show help message
 show_help() {
-    cat << EOF
+    cat <<EOF
 auto-suspend-hibernate - Automatic suspend/hibernate based on power state
 
 DESCRIPTION:
