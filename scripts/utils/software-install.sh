@@ -521,9 +521,9 @@ nvidia_get_family() {
         *RTX\ 50*) echo "blackwell" ;;
         *RTX\ 30*) echo "ampere" ;;
         *RTX\ 40*) echo "ada" ;;
-        *RTX\ 20*|*GTX\ 16*) echo "turing" ;;
+        *RTX\ 20* | *GTX\ 16*) echo "turing" ;;
         *GTX\ 10*) echo "pascal" ;;
-        *GTX\ 9*|*GTX\ 75*) echo "maxwell" ;;
+        *GTX\ 9* | *GTX\ 75*) echo "maxwell" ;;
         *) echo "unknown" ;;
         esac
         ;;
@@ -930,7 +930,7 @@ install_gpu_from_json() {
         esac
     elif [[ "$gpu_type" == "hybrid" && "$driver_variant" == "nvidia-intel" ]]; then
         case "$nvidia_type" in
-            open | open-lts | open-dkms | legacy-340xx | legacy-390xx | legacy-470xx | legacy-580xx | nouveau) ;;
+        open | open-lts | open-dkms | legacy-340xx | legacy-390xx | legacy-470xx | legacy-580xx | nouveau) ;;
         *)
             echo "Error: Invalid NVIDIA hybrid driver variant: $nvidia_type"
             return 1

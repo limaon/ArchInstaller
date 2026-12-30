@@ -17,36 +17,34 @@ screenshot_dir=$(xdg-user-dir PICTURES)/Screenshots/
 # Check save directory
 # Create it if it doesn't exist
 function check_dir() {
-	if [ ! -d "$screenshot_dir" ];
-	then
-		mkdir -p "$screenshot_dir"
-	fi
+    if [ ! -d "$screenshot_dir" ]; then
+        mkdir -p "$screenshot_dir"
+    fi
 }
 
 # Main function
 function shot() {
 
-	check_dir
+    check_dir
 
-	file_loc="${screenshot_dir}$(date +%Y%m%d_%H%M%S).png"
-	
-	maim_command="$1"
-	notif_message="$2"
+    file_loc="${screenshot_dir}$(date +%Y%m%d_%H%M%S).png"
 
-	# Execute maim command
-	${maim_command} "${file_loc}"
+    maim_command="$1"
+    notif_message="$2"
 
-	# Exit if the user cancels the screenshot
-	# So it means there's no new screenshot image file
-	if [ ! -f "${file_loc}" ];
-	then
-		exit;
-	fi
+    # Execute maim command
+    ${maim_command} "${file_loc}"
 
-	# Copy to clipboard
-	xclip -selection clipboard -t image/png -i "${screenshot_dir}"/`ls -1 -t "${screenshot_dir}" | head -1` &
+    # Exit if the user cancels the screenshot
+    # So it means there's no new screenshot image file
+    if [ ! -f "${file_loc}" ]; then
+        exit
+    fi
 
-	awesome-client "
+    # Copy to clipboard
+    xclip -selection clipboard -t image/png -i "${screenshot_dir}"/$(ls -1 -t "${screenshot_dir}" | head -1) &
+
+    awesome-client "
 
 	-- IMPORTANT NOTE: THIS PART OF THE SCRIPT IS LUA!
 	naughty = require('naughty')
@@ -97,9 +95,8 @@ function shot() {
 }
 
 # Check the args passed
-if [ -z "$1" ] || ([ "$1" != 'full' ] && [ "$1" != 'area' ]);
-then
-	echo "
+if [ -z "$1" ] || ([ "$1" != 'full' ] && [ "$1" != 'area' ]); then
+    echo "
 	Requires an argument:
 	area 	- Area screenshot
 	full 	- Fullscreen screenshot
@@ -108,13 +105,10 @@ then
 	./snap area
 	./snap full
 	"
-elif [ "$1" = 'full' ];
-then
-	msg="Full screenshot saved and copied to clipboard!"
-	shot 'maim -u -m 1' "${msg}"
-elif [ "$1" = 'area' ];
-then
-	msg='Area screenshot saved and copied to clipboard!'
-	shot 'maim -u -s -n -m 1' "${msg}"
+elif [ "$1" = 'full' ]; then
+    msg="Full screenshot saved and copied to clipboard!"
+    shot 'maim -u -m 1' "${msg}"
+elif [ "$1" = 'area' ]; then
+    msg='Area screenshot saved and copied to clipboard!'
+    shot 'maim -u -s -n -m 1' "${msg}"
 fi
-

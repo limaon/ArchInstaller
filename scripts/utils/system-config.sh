@@ -1559,13 +1559,13 @@ get_swapfile_resume_parameters() {
     [[ -n "$filesystem_uuid" ]] || return 1
 
     case "$filesystem_type" in
-        btrfs)
-            resume_offset=$(btrfs inspect-internal map-swapfile -r "$swap_path" 2>/dev/null) || return 1
-            ;;
-        *)
-            resume_offset=$(filefrag -v "$swap_path" 2>/dev/null |
-                awk '$1 == "0:" {split($4, extent, /\.\./); gsub(/[^0-9]/, "", extent[1]); print extent[1]; exit}')
-            ;;
+    btrfs)
+        resume_offset=$(btrfs inspect-internal map-swapfile -r "$swap_path" 2>/dev/null) || return 1
+        ;;
+    *)
+        resume_offset=$(filefrag -v "$swap_path" 2>/dev/null |
+            awk '$1 == "0:" {split($4, extent, /\.\./); gsub(/[^0-9]/, "", extent[1]); print extent[1]; exit}')
+        ;;
     esac
 
     [[ "$resume_offset" =~ ^[0-9]+$ ]] || return 1
@@ -2018,8 +2018,8 @@ normalize_btrfs_subvolumes() {
         echo "WARNING: Converted legacy SUBVOLUMES configuration to an array"
     fi
 
-    if ! declare -p SUBVOLUMES 2>/dev/null | grep -q "declare -a" \
-        || [[ ${#SUBVOLUMES[@]} -eq 0 || "${SUBVOLUMES[0]}" != "@" ]]; then
+    if ! declare -p SUBVOLUMES 2>/dev/null | grep -q "declare -a" ||
+        [[ ${#SUBVOLUMES[@]} -eq 0 || "${SUBVOLUMES[0]}" != "@" ]]; then
         echo "ERROR: SUBVOLUMES must be a non-empty array starting with @"
         return 1
     fi
@@ -2178,8 +2178,8 @@ configure_nvidia_power_management() {
     fi
 
     case "${GPU_TYPE:-}" in
-        nvidia | hybrid) ;;
-        *) return 0 ;;
+    nvidia | hybrid) ;;
+    *) return 0 ;;
     esac
 
     if [[ -z "$driver_type" || "$driver_type" == "nouveau" ]]; then

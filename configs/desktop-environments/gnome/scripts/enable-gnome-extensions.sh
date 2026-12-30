@@ -27,7 +27,7 @@ OFFICIAL_EXTENSIONS=(
 EXTENSIONS=("${ESSENTIAL_EXTENSIONS[@]}" "${USEFUL_EXTENSIONS[@]}" "${OFFICIAL_EXTENSIONS[@]}")
 
 timeout=30
-while ! pgrep -x "gnome-shell" > /dev/null && [[ $timeout -gt 0 ]]; do
+while ! pgrep -x "gnome-shell" >/dev/null && [[ $timeout -gt 0 ]]; do
     sleep 1
     ((timeout--))
 done

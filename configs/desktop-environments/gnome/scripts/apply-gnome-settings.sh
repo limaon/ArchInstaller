@@ -3,7 +3,7 @@
 # Apply GNOME settings on first login
 
 timeout=60
-while ! pgrep -x "gnome-shell" > /dev/null && [[ $timeout -gt 0 ]]; do
+while ! pgrep -x "gnome-shell" >/dev/null && [[ $timeout -gt 0 ]]; do
     sleep 1
     ((timeout--))
 done
@@ -26,7 +26,7 @@ mkdir -p "$(dirname "$LOG_FILE")"
     echo "Date: $(date)"
     echo "GNOME Shell Version: $(gnome-shell --version)"
     echo ""
-} > "$LOG_FILE"
+} >"$LOG_FILE"
 
 # Helper function to safely set gsettings
 safe_gsettings() {
@@ -40,13 +40,13 @@ safe_gsettings() {
         echo "  Schema: $schema"
         echo "  Key: $key"
         echo "  Value: $value"
-    } >> "$LOG_FILE"
+    } >>"$LOG_FILE"
 
     if gsettings set "$schema" "$key" "$value" 2>>"$LOG_FILE"; then
-        echo "  Status: [OK] SUCCESS" >> "$LOG_FILE"
+        echo "  Status: [OK] SUCCESS" >>"$LOG_FILE"
         return 0
     else
-        echo "  Status: [FAIL] FAILED" >> "$LOG_FILE"
+        echo "  Status: [FAIL] FAILED" >>"$LOG_FILE"
         ((failed++))
         return 1
     fi
@@ -83,7 +83,7 @@ TERM_PROFILE="org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profi
 {
     echo "Terminal Profile: $TERM_UUID"
     echo ""
-} >> "$LOG_FILE"
+} >>"$LOG_FILE"
 
 safe_gsettings "$TERM_PROFILE" font 'UbuntuMono Nerd Font Mono 12' "Terminal Font"
 safe_gsettings "$TERM_PROFILE" use-theme-colors true "Terminal Use Theme Colors"
@@ -104,49 +104,49 @@ apply_extensions_config() {
     {
         echo ""
         echo "=== GNOME Shell Extensions Configuration ==="
-    } >> "$LOG_FILE"
+    } >>"$LOG_FILE"
 
     {
         echo "Configuring Dash to Dock..."
-    } >> "$LOG_FILE"
+    } >>"$LOG_FILE"
 
-    if dconf write /org/gnome/shell/extensions/dash-to-dock/dock-position "'LEFT'" 2>>"$LOG_FILE" && \
-       dconf write /org/gnome/shell/extensions/dash-to-dock/extend-height true 2>>"$LOG_FILE" && \
-       dconf write /org/gnome/shell/extensions/dash-to-dock/height-fraction 0.9 2>>"$LOG_FILE" && \
-       dconf write /org/gnome/shell/extensions/dash-to-dock/dash-max-icon-size 48 2>>"$LOG_FILE" && \
-       dconf write /org/gnome/shell/extensions/dash-to-dock/background-opacity 0.8 2>>"$LOG_FILE" && \
-       dconf write /org/gnome/shell/extensions/dash-to-dock/intellihide false 2>>"$LOG_FILE" && \
-       dconf write /org/gnome/shell/extensions/dash-to-dock/intellihide-mode "'FOCUS_APPLICATION_WINDOWS'" 2>>"$LOG_FILE" && \
-       dconf write /org/gnome/shell/extensions/dash-to-dock/running-indicator-style "'DEFAULT'" 2>>"$LOG_FILE" && \
-       dconf write /org/gnome/shell/extensions/dash-to-dock/always-center-icons false 2>>"$LOG_FILE" && \
-       dconf write /org/gnome/shell/extensions/dash-to-dock/icon-size-fixed false 2>>"$LOG_FILE"; then
-        echo "  Status: [OK] Dash to Dock configured" >> "$LOG_FILE"
+    if dconf write /org/gnome/shell/extensions/dash-to-dock/dock-position "'LEFT'" 2>>"$LOG_FILE" &&
+        dconf write /org/gnome/shell/extensions/dash-to-dock/extend-height true 2>>"$LOG_FILE" &&
+        dconf write /org/gnome/shell/extensions/dash-to-dock/height-fraction 0.9 2>>"$LOG_FILE" &&
+        dconf write /org/gnome/shell/extensions/dash-to-dock/dash-max-icon-size 48 2>>"$LOG_FILE" &&
+        dconf write /org/gnome/shell/extensions/dash-to-dock/background-opacity 0.8 2>>"$LOG_FILE" &&
+        dconf write /org/gnome/shell/extensions/dash-to-dock/intellihide false 2>>"$LOG_FILE" &&
+        dconf write /org/gnome/shell/extensions/dash-to-dock/intellihide-mode "'FOCUS_APPLICATION_WINDOWS'" 2>>"$LOG_FILE" &&
+        dconf write /org/gnome/shell/extensions/dash-to-dock/running-indicator-style "'DEFAULT'" 2>>"$LOG_FILE" &&
+        dconf write /org/gnome/shell/extensions/dash-to-dock/always-center-icons false 2>>"$LOG_FILE" &&
+        dconf write /org/gnome/shell/extensions/dash-to-dock/icon-size-fixed false 2>>"$LOG_FILE"; then
+        echo "  Status: [OK] Dash to Dock configured" >>"$LOG_FILE"
     else
-        echo "  Status: [FAIL] Dash to Dock configuration failed" >> "$LOG_FILE"
+        echo "  Status: [FAIL] Dash to Dock configuration failed" >>"$LOG_FILE"
         ((ext_failed++))
     fi
 
     # System Monitor settings
     {
         echo "Configuring System Monitor..."
-    } >> "$LOG_FILE"
+    } >>"$LOG_FILE"
 
     if dconf write /org/gnome/shell/extensions/system-monitor/show-swap false 2>>"$LOG_FILE"; then
-        echo "  Status: [OK] System Monitor configured" >> "$LOG_FILE"
+        echo "  Status: [OK] System Monitor configured" >>"$LOG_FILE"
     else
-        echo "  Status: [FAIL] System Monitor configuration failed" >> "$LOG_FILE"
+        echo "  Status: [FAIL] System Monitor configuration failed" >>"$LOG_FILE"
         ((ext_failed++))
     fi
 
     # User Themes settings
     {
         echo "Configuring User Themes..."
-    } >> "$LOG_FILE"
+    } >>"$LOG_FILE"
 
     if dconf write /org/gnome/shell/extensions/user-theme/name "'Yaru-dark'" 2>>"$LOG_FILE"; then
-        echo "  Status: [OK] User Themes configured" >> "$LOG_FILE"
+        echo "  Status: [OK] User Themes configured" >>"$LOG_FILE"
     else
-        echo "  Status: [FAIL] User Themes configuration failed" >> "$LOG_FILE"
+        echo "  Status: [FAIL] User Themes configuration failed" >>"$LOG_FILE"
         ((ext_failed++))
     fi
 
@@ -164,13 +164,13 @@ ext_result=$?
     echo "=== Summary ==="
     echo "Failed commands: $failed"
     echo "Log file: $LOG_FILE"
-} >> "$LOG_FILE"
+} >>"$LOG_FILE"
 
 if [[ $failed -gt 0 ]]; then
     echo "Warning: $failed configuration commands failed" >&2
     echo "Check log file: $LOG_FILE" >&2
 else
-    echo "All GNOME settings applied successfully" >> "$LOG_FILE"
+    echo "All GNOME settings applied successfully" >>"$LOG_FILE"
 fi
 
 rm -f ~/.config/autostart/apply-gnome-settings.desktop

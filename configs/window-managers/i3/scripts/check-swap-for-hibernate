@@ -7,7 +7,7 @@
 
 # Show help message
 show_help() {
-    cat << EOF
+    cat <<EOF
 check-swap-for-hibernate - Check if swap is sufficient for hibernation
 
 DESCRIPTION:
@@ -71,11 +71,11 @@ if command -v swapon &>/dev/null; then
     # We exclude entries where NAME starts with /dev/zram
 
     # Get persistent swap only (exclude ZRAM)
-    SWAP_BYTES=$(swapon --show=SIZE,NAME --noheadings --bytes 2>/dev/null | \
+    SWAP_BYTES=$(swapon --show=SIZE,NAME --noheadings --bytes 2>/dev/null |
         awk '$2 !~ /^\/dev\/zram/ {sum+=$1} END {print sum+0}')
 
     # Get ZRAM size for informational purposes
-    ZRAM_BYTES=$(swapon --show=SIZE,NAME --noheadings --bytes 2>/dev/null | \
+    ZRAM_BYTES=$(swapon --show=SIZE,NAME --noheadings --bytes 2>/dev/null |
         awk '$2 ~ /^\/dev\/zram/ {sum+=$1} END {print sum+0}')
 
     if [[ -n "$SWAP_BYTES" ]] && [[ "$SWAP_BYTES" -gt 0 ]]; then
