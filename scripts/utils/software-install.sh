@@ -1498,5 +1498,5 @@ EOF
     echo "  - acpi -b                    - Check battery status"
     echo ""
     echo "System will automatically suspend after 30 minutes of inactivity"
-    echo "Press $mod+Control+Delete to suspend, $mod+Control+BackSpace to hibernate"
+    echo "Press \$mod+Control+Delete to suspend, \$mod+Control+BackSpace to hibernate"
 }
