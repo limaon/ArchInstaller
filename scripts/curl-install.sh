@@ -8,15 +8,22 @@ if [[ "$(basename "$(pwd)" | tr '[:upper:]' '[:lower:]')" =~ ^scripts$ ]]; then
 fi
 setfont ter-v22b
 
+REPO_DIR="$HOME/ArchInstaller"
+
 # Installing git
 echo "Installing git."
-pacman -Sy --noconfirm --needed git glibc
+pacman -Sy --noconfirm --needed git glibc || exit 1
+
+if [[ -e "$REPO_DIR" ]]; then
+    echo "$REPO_DIR already exists. Remove or rename it and try again."
+    exit 1
+fi
 
 echo "Cloning the Project"
-git clone --depth=1 https://github.com/limaon/ArchInstaller
+git clone --depth=1 https://github.com/limaon/ArchInstaller "$REPO_DIR" || exit 1
 
 echo -e "\nExecuting Script"
 
-cd "$HOME/ArchInstaller" || exit 1
+cd "$REPO_DIR" || exit 1
 
 exec ./archinstall.sh
