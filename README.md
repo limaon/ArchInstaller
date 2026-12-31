@@ -4,20 +4,6 @@
 
 An automated and interactive Arch Linux installer that transforms the complex manual installation process into a guided workflow. Install a complete Arch Linux system with desktop environment, drivers, optimizations, and configurations pre-applied.
 
-## Features
-
-- **Intelligent Hardware Detection**: Automatically detects CPU, GPU, RAM, storage type (SSD/HDD), and battery
-- **Adaptive Swap Configuration**: Automatically chooses optimal swap strategy (ZRAM/swap file) based on RAM, storage type, and installation profile
-- **Interactive Timezone Selection**: Automatic detection with searchable menu (press `/` to search)
-- **Custom Disk Usage**: Choose percentage of disk to use (5-100%) instead of using entire disk
-- **Multiple Filesystems**: Support for ext4, btrfs (with snapshots), and LUKS encryption
-- **Desktop Environments**: KDE, GNOME, XFCE, Cinnamon, i3-wm, Awesome, Openbox, Budgie, Deepin, LXDE, MATE
-- **Battery Notifications**: Dynamic per-battery monitoring for i3-wm, including multi-battery laptops, charger events and health alerts
-- **Installation Profiles**: FULL (complete desktop), MINIMAL (basic desktop), SERVER (CLI only)
-- **Automatic SSH Setup**: SSH server configured and enabled for remote access
-- **Installation Records**: Installation log and saved configuration with password fields removed in `~/.archinstaller/`
-- **Complete Logging**: All output logged to `/var/log/install.log` for troubleshooting
-
 ## Prerequisites
 
 - Arch Linux ISO downloaded from <https://archlinux.org/download/>
@@ -28,12 +14,12 @@ An automated and interactive Arch Linux installer that transforms the complex ma
 
 ### Installation
 
-1. **Boot Arch ISO** and connect to internet
-2. **Run installer**:
+1. Boot Arch ISO and connect to internet
+2. Run installer:
 
     ```bash
     # Quick method (single command)
-    bash <(curl -L https://github.com/limaon/ArchInstaller/releases/download/v1.0.0/curl-install.sh)
+    bash <(curl -L https://github.com/limaon/ArchInstaller/releases/latest/download/curl-install.sh)
 
     # Or manual method
     pacman -Sy git
@@ -42,7 +28,7 @@ An automated and interactive Arch Linux installer that transforms the complex ma
     ./archinstall.sh
     ```
 
-3. **Follow interactive prompts**:
+3. Follow interactive prompts:
     - User information (name, username, password)
     - Installation type (FULL/MINIMAL/SERVER)
     - Desktop environment (if not SERVER)
@@ -51,9 +37,9 @@ An automated and interactive Arch Linux installer that transforms the complex ma
     - Timezone (auto-detected with searchable menu)
     - Locale and keyboard layout
 
-4. **Review configuration** and confirm installation
+4. Review configuration and confirm installation
 
-5. **Reboot** when installation completes
+5. Reboot when installation completes
 
 ### After Installation
 
@@ -88,17 +74,11 @@ systemctl status NetworkManager
 
 ### Time Synchronization During Installation
 
-The Arch ISO performs a best-effort time synchronization with a 30-second
-deadline before entering the target system. The post-installation phase does
-not run a blocking one-shot NTP command inside `arch-chroot`; it only enables
-`ntpd.service`, which synchronizes after the first boot when networking and DNS
-are available. Failure to reach an NTP server during installation is reported
-as a warning and does not leave the installer blocked.
+The Arch ISO performs a best-effort time synchronization with a 30-second deadline before entering the target system. The post-installation phase does not run a blocking one-shot NTP command inside `arch-chroot`; it only enables `ntpd.service`, which synchronizes after the first boot when networking and DNS are available. Failure to reach an NTP server during installation is reported as a warning and does not leave the installer blocked.
 
 ### No WiFi
 
-You can check if the WiFi is blocked by running `rfkill list`.
-If it says **Soft blocked: yes**, then run `rfkill unblock wifi`
+You can check if the WiFi is blocked by running `rfkill list`. If it says **Soft blocked: yes**, then run `rfkill unblock wifi`
 
 After unblocking the WiFi, you can connect to it. Go through these 5 steps:
 
@@ -116,25 +96,25 @@ After unblocking the WiFi, you can connect to it. Go through these 5 steps:
 
 When reporting issues, please include:
 
-1. **Configuration** (from `~/.archinstaller/setup.conf` - **DO NOT INCLUDE PASSWORDS**):
+1. Configuration (from `~/.archinstaller/setup.conf` - **DO NOT INCLUDE PASSWORDS**):
 
     ```bash
     cat ~/.archinstaller/setup.conf | grep -v PASSWORD
     ```
 
-2. **Installation log** (relevant error sections):
+2. Installation log (relevant error sections):
 
     ```bash
     grep -A 10 -B 10 "ERROR_MESSAGE" ~/.archinstaller/install.log
     ```
 
-3. **System information**:
+3. System information:
     - Git commit/branch used
     - Installation environment (VMWare, VirtualBox, QEMU/KVM, Baremetal)
     - If VM: RAM, CPU cores, disk size
     - Hardware specs (if relevant)
 
-4. **Error details**:
+4. Error details:
     - What step failed
     - Error messages
     - Screenshots (if applicable)
